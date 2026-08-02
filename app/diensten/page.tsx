@@ -1,0 +1,24 @@
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/metadata'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { ServicesSection } from '@/components/sections/ServicesSection'
+import { CTASection } from '@/components/sections/CTASection'
+
+export const metadata: Metadata = pageMetadata(
+  'Diensten',
+  'Ontdek het volledige aanbod van ENSGroup: algemene bouwwerken, bezettingswerken, renovaties, gevelwerken, binnenafwerking en pleisterwerken.',
+)
+
+export default function DienstenPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Onze diensten"
+        title="Vakwerk voor elk bouw- en afwerkingsproject"
+        description="Van ruwbouw tot de laatste afwerkingslaag. Ontdek hieronder waarmee wij u van dienst kunnen zijn."
+      />
+      <ServicesSection />
+      <CTASection />
+    </>
+  )
+}
