@@ -30,7 +30,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         >
           {/* Full background overlay */}
           <div className="absolute inset-0" style={{ backgroundColor: '#111111' }} />
-          
+
           <div className="relative flex h-20 items-center justify-between border-b border-border px-4 sm:px-6">
             <span className="font-serif text-lg text-foreground">Menu</span>
             <button
