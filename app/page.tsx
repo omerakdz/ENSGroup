@@ -1,4 +1,5 @@
 import { Hero } from '@/components/sections/Hero'
+import { StatsSection } from '@/components/sections/StatsSection'
 import { AboutSection } from '@/components/sections/AboutSection'
 import { ServicesSection } from '@/components/sections/ServicesSection'
 import { ProjectsSection } from '@/components/sections/ProjectsSection'
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <StatsSection />
       <AboutSection />
       <ServicesSection limit={6} />
       <ProjectsSection limit={6} />

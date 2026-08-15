@@ -3,8 +3,10 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { company } from '@/constants/company'
+import { socials } from '@/constants/socials'
 import { fadeIn, staggerContainer } from '@/lib/animation'
 import { GoldButton } from '@/components/ui/GoldButton'
+import { SocialIcon } from '@/components/ui/SocialIcon'
 
 export function Hero() {
   return (
@@ -45,6 +47,23 @@ export function Hero() {
           {company.tagline}. Vakkundig uitgevoerd door een team dat kwaliteit en betrouwbaarheid
           centraal stelt in elk project.
         </motion.p>
+
+        {/* Social Media Links */}
+        <motion.div variants={fadeIn} className="mt-6 flex gap-3">
+          {socials.map((social) => (
+            <a
+              key={social.platform}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold/30 bg-background/60 text-gold backdrop-blur-sm transition-all hover:border-gold hover:bg-gold hover:text-background hover:scale-110"
+            >
+              <SocialIcon platform={social.platform} className="h-5 w-5" />
+            </a>
+          ))}
+        </motion.div>
+
         <motion.div variants={fadeIn} className="mt-9 flex flex-wrap gap-4">
           <GoldButton href="/contact">Vraag een offerte aan</GoldButton>
           <GoldButton href="/diensten" variant="outline">

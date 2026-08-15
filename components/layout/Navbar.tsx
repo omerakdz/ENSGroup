@@ -21,7 +21,7 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Logo />
+        <Logo showText={true} />
 
         <ul className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (

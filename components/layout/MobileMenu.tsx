@@ -23,11 +23,15 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 bg-background md:hidden"
+          style={{ backgroundColor: '#111111' }}
+          className="fixed inset-0 z-50 md:hidden"
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex h-20 items-center justify-between px-4 sm:px-6">
+          {/* Full background overlay */}
+          <div className="absolute inset-0" style={{ backgroundColor: '#111111' }} />
+          
+          <div className="relative flex h-20 items-center justify-between border-b border-border px-4 sm:px-6">
             <span className="font-serif text-lg text-foreground">Menu</span>
             <button
               type="button"
@@ -39,7 +43,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
             </button>
           </div>
 
-          <nav className="flex flex-col gap-1 px-4 sm:px-6">
+          <nav className="relative flex flex-col gap-1 px-4 sm:px-6" style={{ backgroundColor: '#111111' }}>
             {navItems.map((item) => (
               <Link
                 key={item.href}

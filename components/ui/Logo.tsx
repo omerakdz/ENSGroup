@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { company } from '@/constants/company'
 import { cn } from '@/lib/utils'
 
-export function Logo({ className, size = 44 }: { className?: string; size?: number }) {
+export function Logo({ className, size = 44, showText = true }: { className?: string; size?: number; showText?: boolean }) {
   return (
     <Link
       href="/"
@@ -18,7 +18,9 @@ export function Logo({ className, size = 44 }: { className?: string; size?: numb
         className="h-11 w-11 rounded-sm object-contain"
         priority
       />
-      <span className="font-serif text-lg tracking-wide text-foreground">{company.name}</span>
+      {showText && (
+        <span className="font-serif text-lg tracking-wide text-foreground">{company.name}</span>
+      )}
     </Link>
   )
 }

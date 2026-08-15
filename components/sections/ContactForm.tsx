@@ -8,8 +8,6 @@ import { GoldButton } from '@/components/ui/GoldButton'
 const fieldClass =
   'w-full rounded-md border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold'
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 export function ContactForm() {
   const { form, status, onSubmit } = useContactForm()
   const {
@@ -21,9 +19,9 @@ export function ContactForm() {
     return (
       <div className="flex flex-col items-center gap-4 rounded-lg border border-gold/40 bg-card p-10 text-center">
         <CheckCircle2 className="h-10 w-10 text-gold" aria-hidden="true" />
-        <h3 className="font-serif text-xl text-foreground">Bedankt voor uw bericht</h3>
+        <h3 className="font-serif text-xl text-foreground">Bedankt voor uw aanvraag</h3>
         <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-          We hebben uw aanvraag goed ontvangen en nemen zo snel mogelijk contact met u op.
+          We hebben uw offerte-aanvraag goed ontvangen en nemen zo snel mogelijk contact met u op.
         </p>
       </div>
     )
@@ -31,80 +29,42 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="mb-2 block text-sm text-foreground">
-            Naam
-          </label>
-          <input
-            id="name"
-            type="text"
-            autoComplete="name"
-            aria-invalid={!!errors.name}
-            className={cn(fieldClass, errors.name && 'border-red-500')}
-            placeholder="Uw naam"
-            {...register('name', { required: 'Vul uw naam in' })}
-          />
-          {errors.name ? (
-            <p className="mt-1.5 text-xs text-red-400">{errors.name.message}</p>
-          ) : null}
-        </div>
-
-        <div>
-          <label htmlFor="phone" className="mb-2 block text-sm text-foreground">
-            Telefoon
-          </label>
-          <input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            className={fieldClass}
-            placeholder="+32 ..."
-            {...register('phone')}
-          />
-        </div>
-      </div>
-
       <div>
-        <label htmlFor="email" className="mb-2 block text-sm text-foreground">
-          E-mail
+        <label htmlFor="subject" className="mb-2 block text-sm text-foreground">
+          Onderwerp
         </label>
         <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          aria-invalid={!!errors.email}
-          className={cn(fieldClass, errors.email && 'border-red-500')}
-          placeholder="uw@email.be"
-          {...register('email', {
-            required: 'Vul uw e-mailadres in',
-            pattern: { value: emailPattern, message: 'Ongeldig e-mailadres' },
-          })}
+          id="subject"
+          type="text"
+          aria-invalid={!!errors.subject}
+          className={cn(fieldClass, errors.subject && 'border-red-500')}
+          placeholder="Bv. Renovatie badkamer, Gevelwerken, ..."
+          {...register('subject', { required: 'Vul een onderwerp in' })}
         />
-        {errors.email ? (
-          <p className="mt-1.5 text-xs text-red-400">{errors.email.message}</p>
+        {errors.subject ? (
+          <p className="mt-1.5 text-xs text-red-400">{errors.subject.message}</p>
         ) : null}
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-2 block text-sm text-foreground">
-          Bericht
+        <label htmlFor="description" className="mb-2 block text-sm text-foreground">
+          Beschrijving van de werken
         </label>
         <textarea
-          id="message"
-          rows={5}
-          aria-invalid={!!errors.message}
-          className={cn(fieldClass, 'resize-none', errors.message && 'border-red-500')}
-          placeholder="Vertel ons over uw project..."
-          {...register('message', { required: 'Vul uw bericht in' })}
+          id="description"
+          rows={6}
+          aria-invalid={!!errors.description}
+          className={cn(fieldClass, 'resize-none', errors.description && 'border-red-500')}
+          placeholder="Vertel ons meer over uw project, de gewenste werken en uw planning..."
+          {...register('description', { required: 'Vul een beschrijving in' })}
         />
-        {errors.message ? (
-          <p className="mt-1.5 text-xs text-red-400">{errors.message.message}</p>
+        {errors.description ? (
+          <p className="mt-1.5 text-xs text-red-400">{errors.description.message}</p>
         ) : null}
       </div>
 
       <GoldButton type="submit" disabled={status === 'submitting'} className="w-full sm:w-auto">
-        {status === 'submitting' ? 'Bezig met verzenden...' : 'Verstuur aanvraag'}
+        {status === 'submitting' ? 'Bezig met verzenden...' : 'Verzenden'}
       </GoldButton>
     </form>
   )

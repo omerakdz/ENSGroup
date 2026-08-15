@@ -8,9 +8,9 @@ export function WhySection() {
     <section className="border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionTitle
-          eyebrow="Waarom ENSGroup"
+          eyebrow="Waarom kiezen voor INS Groep"
           title="Bouwen op vertrouwen"
-          description="Vier redenen waarom klanten kiezen voor ENSGroup en ons blijven aanbevelen."
+          description="Bij INS Groep staan vakmanschap, betrouwbaarheid en kwaliteit centraal. Van de eerste afspraak tot de perfecte afwerking: duidelijke communicatie, professionele uitvoering en één aanspreekpunt voor uw project."
         />
         <Reveal stagger className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
