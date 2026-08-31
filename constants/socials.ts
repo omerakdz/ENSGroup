@@ -10,7 +10,7 @@ export const socials: SocialLink[] = [
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/insgroup",
+    href: "https://www.instagram.com/e.n.s.group/",
     platform: "instagram",
   },
   {
