@@ -23,6 +23,10 @@ export function ContactForm() {
         <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
           We hebben uw offerte-aanvraag goed ontvangen en nemen zo snel mogelijk contact met u op.
         </p>
+        <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
+          U ontvangt een bevestiging per e-mail. Vindt u die niet in uw inbox? Controleer dan ook
+          uw spam- of ongewenste e-mail.
+        </p>
       </div>
     )
   }

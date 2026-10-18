@@ -13,6 +13,33 @@ const escapeHtml = (s: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+const GOLD = "#b8923a";
+const DARK = "#14110d";
+
+const row = (label: string, value: string) =>
+  `<tr><td style="padding:8px 0;color:#8a8478;font-size:13px;width:110px;vertical-align:top">${label}</td><td style="padding:8px 0;color:#222;font-size:14px;vertical-align:top">${value}</td></tr>`;
+
+const layout = (title: string, content: string) => `<!DOCTYPE html>
+<html lang="nl"><body style="margin:0;padding:0;background:#f3f1ec;font-family:Segoe UI,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f1ec;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;overflow:hidden">
+<tr><td style="background:${DARK};padding:28px 32px;border-bottom:3px solid ${GOLD}">
+<div style="color:${GOLD};font-size:24px;font-weight:700;letter-spacing:2px;font-family:Georgia,serif">ENSGROUP</div>
+<div style="color:#cfc8b8;font-size:12px;letter-spacing:1px;margin-top:4px">Algemene Bouw &amp; Bezettingswerken</div>
+</td></tr>
+<tr><td style="padding:32px">
+<h1 style="margin:0 0 20px;font-size:20px;color:${DARK};font-family:Georgia,serif">${title}</h1>
+${content}
+</td></tr>
+<tr><td style="background:#faf8f4;padding:20px 32px;color:#8a8478;font-size:12px;line-height:1.6;text-align:center">
+ENSGroup &bull; Antwerpen, Belgi&euml; &bull; BE1038727963<br>
+<a href="mailto:e.n.s.group@hotmail.com" style="color:${GOLD};text-decoration:none">e.n.s.group@hotmail.com</a>
+</td></tr>
+</table></td></tr></table></body></html>`;
+
+const messageBox = (html: string) =>
+  `<div style="margin-top:20px;padding:16px 18px;background:#faf8f4;border-left:3px solid ${GOLD};border-radius:4px;color:#222;font-size:14px;line-height:1.6">${html}</div>`;
+
 const clean = (v: unknown, max: number) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
@@ -64,7 +91,10 @@ export async function POST(request: Request) {
       replyTo: { name: fullName, address: email },
       subject: `Nieuwe aanvraag: ${subject}`,
       text: `Naam: ${fullName}\nE-mail: ${email}\nOnderwerp: ${subject}\n\n${description}`,
-      html: `<p><strong>Naam:</strong> ${safe.name}<br><strong>E-mail:</strong> ${safe.email}<br><strong>Onderwerp:</strong> ${safe.subject}</p><p>${safe.description}</p>`,
+      html: layout(
+        "Nieuwe aanvraag via de website",
+        `<table role="presentation" cellpadding="0" cellspacing="0" width="100%">${row("Naam", safe.name)}${row("E-mail", `<a href="mailto:${safe.email}" style="color:${GOLD}">${safe.email}</a>`)}${row("Onderwerp", safe.subject)}</table>${messageBox(safe.description)}<p style="margin:20px 0 0;color:#8a8478;font-size:12px">U kunt rechtstreeks op deze mail antwoorden om de klant te contacteren.</p>`,
+      ),
     });
 
     await transporter.sendMail({
@@ -72,7 +102,10 @@ export async function POST(request: Request) {
       to: { name: fullName, address: email },
       subject: "Bevestiging van uw aanvraag - ENSGroup",
       text: `Beste ${firstName},\n\nBedankt voor uw aanvraag. Wij hebben uw bericht goed ontvangen en nemen zo snel mogelijk contact met u op.\n\nUw bericht:\nOnderwerp: ${subject}\n\n${description}\n\nMet vriendelijke groeten,\nENSGroup\n\nDit is een automatisch bericht, hierop antwoorden is niet mogelijk.`,
-      html: `<p>Beste ${escapeHtml(firstName)},</p><p>Bedankt voor uw aanvraag. Wij hebben uw bericht goed ontvangen en nemen zo snel mogelijk contact met u op.</p><p><strong>Onderwerp:</strong> ${safe.subject}<br>${safe.description}</p><p>Met vriendelijke groeten,<br>ENSGroup</p><p style="color:#888;font-size:12px">Dit is een automatisch bericht, hierop antwoorden is niet mogelijk.</p>`,
+      html: layout(
+        "Bedankt voor uw aanvraag",
+        `<p style="margin:0 0 12px;color:#222;font-size:14px;line-height:1.6">Beste ${escapeHtml(firstName)},</p><p style="margin:0;color:#222;font-size:14px;line-height:1.6">Wij hebben uw aanvraag goed ontvangen en nemen zo snel mogelijk contact met u op.</p><div style="margin-top:24px;color:#8a8478;font-size:12px;text-transform:uppercase;letter-spacing:1px">Uw bericht</div><table role="presentation" cellpadding="0" cellspacing="0" width="100%">${row("Onderwerp", safe.subject)}</table>${messageBox(safe.description)}<p style="margin:28px 0 0;color:#222;font-size:14px;line-height:1.6">Met vriendelijke groeten,<br><strong>Het ENSGroup-team</strong></p><p style="margin:20px 0 0;color:#8a8478;font-size:12px">Dit is een automatisch bericht, hierop antwoorden is niet mogelijk.</p>`,
+      ),
     });
   } catch (err) {
     console.error("Contact mail failed", err);
