@@ -29,6 +29,60 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="firstName" className="mb-2 block text-sm text-foreground">
+            Voornaam
+          </label>
+          <input
+            id="firstName"
+            type="text"
+            autoComplete="given-name"
+            aria-invalid={!!errors.firstName}
+            className={cn(fieldClass, errors.firstName && 'border-red-500')}
+            {...register('firstName', { required: 'Vul uw voornaam in' })}
+          />
+          {errors.firstName ? (
+            <p className="mt-1.5 text-xs text-red-400">{errors.firstName.message}</p>
+          ) : null}
+        </div>
+        <div>
+          <label htmlFor="lastName" className="mb-2 block text-sm text-foreground">
+            Achternaam
+          </label>
+          <input
+            id="lastName"
+            type="text"
+            autoComplete="family-name"
+            aria-invalid={!!errors.lastName}
+            className={cn(fieldClass, errors.lastName && 'border-red-500')}
+            {...register('lastName', { required: 'Vul uw achternaam in' })}
+          />
+          {errors.lastName ? (
+            <p className="mt-1.5 text-xs text-red-400">{errors.lastName.message}</p>
+          ) : null}
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="email" className="mb-2 block text-sm text-foreground">
+          E-mailadres
+        </label>
+        <input
+          id="email"
+          type="email"
+          autoComplete="email"
+          aria-invalid={!!errors.email}
+          className={cn(fieldClass, errors.email && 'border-red-500')}
+          placeholder="naam@voorbeeld.be"
+          {...register('email', {
+            required: 'Vul uw e-mailadres in',
+            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Ongeldig e-mailadres' },
+          })}
+        />
+        {errors.email ? <p className="mt-1.5 text-xs text-red-400">{errors.email.message}</p> : null}
+      </div>
+
       <div>
         <label htmlFor="subject" className="mb-2 block text-sm text-foreground">
           Onderwerp
@@ -62,6 +116,12 @@ export function ContactForm() {
           <p className="mt-1.5 text-xs text-red-400">{errors.description.message}</p>
         ) : null}
       </div>
+
+      {status === 'error' ? (
+        <p className="text-sm text-red-400">
+          Verzenden mislukt. Probeer het later opnieuw of contacteer ons rechtstreeks.
+        </p>
+      ) : null}
 
       <GoldButton type="submit" disabled={status === 'submitting'} className="w-full sm:w-auto">
         {status === 'submitting' ? 'Bezig met verzenden...' : 'Verzenden'}

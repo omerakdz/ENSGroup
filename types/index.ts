@@ -39,6 +39,9 @@ export interface SocialLink {
 }
 
 export interface ContactFormValues {
+  firstName: string;
+  lastName: string;
+  email: string;
   subject: string;
   description: string;
 }
