@@ -14,7 +14,9 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {company.tagline}. {company.slogan}.
+              Algemene bouw, dakwerken, ruwbouw, gevel, façade
+              <br />
+              Ramen en deuren, bezettingswerken
             </p>
             <a
               href={`mailto:${company.email}`}
