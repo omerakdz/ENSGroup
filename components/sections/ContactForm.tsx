@@ -78,7 +78,7 @@ export function ContactForm() {
           autoComplete="email"
           aria-invalid={!!errors.email}
           className={cn(fieldClass, errors.email && 'border-red-500')}
-          placeholder="naam@voorbeeld.be"
+          placeholder="jouw@email.be"
           {...register('email', {
             required: 'Vul uw e-mailadres in',
             pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Ongeldig e-mailadres' },

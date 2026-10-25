@@ -1,9 +1,10 @@
-import { Mail, MapPin, Receipt } from 'lucide-react'
+import { Mail, MapPin, Phone, Receipt } from 'lucide-react'
 import { company } from '@/constants/company'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { ContactForm } from '@/components/sections/ContactForm'
 
 const details = [
+  { icon: Phone, label: 'Telefoon', value: company.phone, href: company.phoneHref },
   { icon: Mail, label: 'E-mail', value: company.email, href: `mailto:${company.email}` },
   { icon: MapPin, label: 'Regio', value: company.region },
   { icon: Receipt, label: 'BTW-nummer', value: company.vat },

@@ -13,10 +13,10 @@ export function Logo({ className, size = 44, showText = true }: { className?: st
       <Image
         src={company.logo || '/placeholder.svg'}
         alt={`${company.name} logo`}
-        width={size}
-        height={size}
-        className="rounded-xl object-contain opacity-85"
-        style={{ width: size, height: size }}
+        width={581}
+        height={388}
+        className="object-contain"
+        style={{ height: size, width: 'auto' }}
         priority
       />
       {showText && (

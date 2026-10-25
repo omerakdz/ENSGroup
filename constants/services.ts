@@ -1,4 +1,13 @@
-import { Building2, Layers, Hammer, Home, Paintbrush, PaintRoller } from 'lucide-react'
+import {
+  Building2,
+  BrickWall,
+  DoorOpen,
+  Hammer,
+  Home,
+  Layers,
+  Paintbrush,
+  Warehouse,
+} from 'lucide-react'
 import type { Feature, Project, Service } from '@/types'
 
 export const services: Service[] = [
@@ -10,10 +19,38 @@ export const services: Service[] = [
     icon: Building2,
   },
   {
+    slug: 'dakwerken',
+    title: 'Dakwerken',
+    description:
+      'Nieuwe daken, herstellingen en renovaties. Een degelijk dak dat uw woning duurzaam beschermt.',
+    icon: Warehouse,
+  },
+  {
+    slug: 'ruwbouw',
+    title: 'Ruwbouw',
+    description:
+      'Een stevige basis voor uw project: metsel- en betonwerken, uitgevoerd met precisie en volgens de regels van de kunst.',
+    icon: BrickWall,
+  },
+  {
+    slug: 'gevelwerken',
+    title: 'Gevel & Façadewerken',
+    description:
+      'Gevel- en façaderenovatie en -bepleistering die uw woning beschermen én verfraaien met een tijdloze uitstraling.',
+    icon: Home,
+  },
+  {
+    slug: 'ramen-en-deuren',
+    title: 'Ramen & Deuren',
+    description:
+      'Levering en plaatsing van ramen en deuren, netjes afgewerkt voor comfort, isolatie en veiligheid.',
+    icon: DoorOpen,
+  },
+  {
     slug: 'bezettingswerken',
     title: 'Bezettingswerken',
     description:
-      'Vakkundig pleister- en bezettingswerk voor een strakke, duurzame basis. Binnen en buiten, altijd egaal afgewerkt.',
+      'Vakkundig bezettings- en pleisterwerk voor een strakke, duurzame afwerking van wanden en plafonds. Binnen en buiten, altijd egaal afgewerkt.',
     icon: Layers,
   },
   {
@@ -24,25 +61,11 @@ export const services: Service[] = [
     icon: Hammer,
   },
   {
-    slug: 'gevelwerken',
-    title: 'Gevelwerken',
-    description:
-      'Gevelbepleistering en -renovatie die uw woning beschermen én verfraaien met een tijdloze uitstraling.',
-    icon: Home,
-  },
-  {
     slug: 'binnenafwerking',
     title: 'Binnenafwerking',
     description:
       'Een verzorgde binnenafwerking die het verschil maakt. Strakke muren, nette hoeken en een perfect eindresultaat.',
     icon: Paintbrush,
-  },
-  {
-    slug: 'pleisterwerken',
-    title: 'Pleisterwerken',
-    description:
-      'Professioneel pleisterwerk voor een gladde, onderhoudsvriendelijke afwerking van al uw wanden en plafonds.',
-    icon: PaintRoller,
   },
 ]
 
@@ -70,10 +93,52 @@ export const features: Feature[] = [
 ]
 
 export const projects: Project[] = [
-  { title: 'Bezetting nieuwbouw', category: 'Bezettingswerken', image: '/images/project-1.png' },
-  { title: 'Gevelrenovatie', category: 'Gevelwerken', image: '/images/project-2.png' },
-  { title: 'Metselwerk detail', category: 'Bouwwerken', image: '/images/project-3.png' },
-  { title: 'Interieurafwerking', category: 'Binnenafwerking', image: '/images/project-4.png' },
-  { title: 'Trappenhal renovatie', category: 'Renovaties', image: '/images/project-5.png' },
-  { title: 'Nieuwbouw woning', category: 'Bouwwerken', image: '/images/project-6.png' },
+  {
+    title: 'Nieuwbouw woning',
+    category: 'Algemene bouw',
+    description: 'Complete nieuwbouw van fundering tot afwerking.',
+    image: '/images/project-6.png',
+  },
+  {
+    title: 'Dakwerken nieuwbouw',
+    category: 'Dakwerken',
+    description: 'Dakbedekking en dakrand, strak en waterdicht afgewerkt.',
+    image: '/images/project-dakwerken.jpg',
+  },
+  {
+    title: 'Metselwerk detail',
+    category: 'Ruwbouw',
+    description: 'Nauwkeurig metselwerk met strakke voegen en hoeken.',
+    image: '/images/project-3.png',
+  },
+  {
+    title: 'Gevelrenovatie',
+    category: 'Gevel & Façade',
+    description: 'Gevel opnieuw afgewerkt met een tijdloze, egale façade.',
+    image: '/images/project-2.png',
+  },
+  {
+    title: 'Ramen en voordeur',
+    category: 'Ramen & Deuren',
+    description: 'Plaatsing van ramen, schuifraam en voordeur, netjes aangesloten op de gevel.',
+    image: '/images/project-ramen-deuren.jpg',
+  },
+  {
+    title: 'Bezetting nieuwbouw',
+    category: 'Bezettingswerken',
+    description: 'Glad bezetting- en pleisterwerk op wanden en plafonds.',
+    image: '/images/project-1.png',
+  },
+  {
+    title: 'Trappenhal renovatie',
+    category: 'Renovaties',
+    description: 'Volledige renovatie van een trappenhal en inkomhal.',
+    image: '/images/project-5.png',
+  },
+  {
+    title: 'Interieurafwerking',
+    category: 'Binnenafwerking',
+    description: 'Verzorgde binnenafwerking met nette hoeken en vloeren.',
+    image: '/images/project-4.png',
+  },
 ]

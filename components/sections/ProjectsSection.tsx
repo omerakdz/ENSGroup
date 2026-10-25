@@ -22,9 +22,12 @@ export function ProjectsSection({ limit, showCta = true }: { limit?: number; sho
         ) : null}
       </div>
 
-      <Reveal stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal stagger className="mt-14 flex flex-wrap justify-center gap-6">
         {items.map((project) => (
-          <RevealItem key={project.title}>
+          <RevealItem
+            key={project.title}
+            className="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+          >
             <ProjectCard project={project} />
           </RevealItem>
         ))}

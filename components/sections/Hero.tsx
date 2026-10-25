@@ -44,8 +44,14 @@ export function Hero() {
           variants={fadeIn}
           className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"
         >
-          {company.tagline}. Vakkundig uitgevoerd door een team dat kwaliteit en betrouwbaarheid
-          centraal stelt in elk project.
+          Algemene bouw, dakwerken, ruwbouw, gevel, façade
+          <br />
+          Ramen en deuren, bezettingswerken
+          <br />
+          <span className="mt-3 block">
+            Vakkundig uitgevoerd door een team dat kwaliteit en betrouwbaarheid centraal stelt in
+            elk project.
+          </span>
         </motion.p>
 
         {/* Social Media Links */}

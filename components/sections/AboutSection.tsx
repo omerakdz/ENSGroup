@@ -5,7 +5,7 @@ import { GoldButton } from '@/components/ui/GoldButton'
 import { Reveal } from '@/components/ui/Reveal'
 
 const points = [
-  'Meer dan een decennium ervaring in bouw- en bezettingswerken',
+  'Algemene bouw, dakwerken, ruwbouw, gevel, façade\nRamen en deuren, bezettingswerken',
   'Persoonlijke begeleiding van offerte tot oplevering',
   'Strakke afwerking met duurzame, hoogwaardige materialen',
 ]
@@ -36,7 +36,7 @@ export function AboutSection() {
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
                   <Check className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">{point}</span>
+                <span className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{point}</span>
               </li>
             ))}
           </ul>

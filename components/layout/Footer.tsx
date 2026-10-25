@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Mail } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { company } from '@/constants/company'
 import { footerLinks, navItems } from '@/constants/navigation'
 import { socials } from '@/constants/socials'
@@ -19,8 +19,16 @@ export function Footer() {
               Ramen en deuren, bezettingswerken
             </p>
             <a
-              href={`mailto:${company.email}`}
+              href={company.phoneHref}
               className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-gold"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {company.phone}
+            </a>
+            <br />
+            <a
+              href={`mailto:${company.email}`}
+              className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-gold"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               {company.email}

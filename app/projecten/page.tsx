@@ -15,7 +15,7 @@ export default function ProjectenPage() {
       <PageHeader
         eyebrow="Realisaties"
         title="Onze projecten"
-        description="Een greep uit ons recente werk. Elk project weerspiegelt onze aandacht voor kwaliteit en afwerking."
+        description="Algemene bouw, dakwerken, ruwbouw, gevel, façade, ramen en deuren, bezettingswerken: bij elk project zie je om welk soort werk het gaat."
       />
       <ProjectsSection showCta={false} />
       <CTASection />
