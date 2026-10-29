@@ -102,20 +102,20 @@ export const projects: Project[] = [
   {
     title: 'Dakwerken nieuwbouw',
     category: 'Dakwerken',
-    description: 'Dakbedekking en dakrand, strak en waterdicht afgewerkt.',
-    image: '/images/project-dakwerken.jpg',
+    description: 'Dakisolatie en dakspanten, vakkundig geplaatst voor een degelijk en waterdicht dak.',
+    image: '/images/dakwerken.jpg',
   },
   {
-    title: 'Metselwerk detail',
+    title: 'Ruwbouw woning',
     category: 'Ruwbouw',
-    description: 'Nauwkeurig metselwerk met strakke voegen en hoeken.',
-    image: '/images/project-3.png',
+    description: 'Stevige ruwbouw met een correcte structuur als basis voor uw project.',
+    image: '/images/ruwbouw.jpg',
   },
   {
     title: 'Gevelrenovatie',
     category: 'Gevel & Façade',
-    description: 'Gevel opnieuw afgewerkt met een tijdloze, egale façade.',
-    image: '/images/project-2.png',
+    description: 'Strak metselwerk met nauwkeurige voegen en hoeken.',
+    image: '/images/project-3.png',
   },
   {
     title: 'Ramen en voordeur',
