@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const OWNER_EMAIL = "e.n.s.group@hotmail.com";
+const CONTACT_EMAIL =
+  process.env.CONTACT_EMAIL || "e.n.s.group@hotmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const escapeHtml = (s: string) =>
@@ -33,7 +34,7 @@ ${content}
 </td></tr>
 <tr><td style="background:#faf8f4;padding:20px 32px;color:#8a8478;font-size:12px;line-height:1.6;text-align:center">
 ENSGroup &bull; Antwerpen, Belgi&euml; &bull; BE1038727963<br>
-<a href="mailto:e.n.s.group@hotmail.com" style="color:${GOLD};text-decoration:none">e.n.s.group@hotmail.com</a>
+<a href="mailto:${CONTACT_EMAIL}" style="color:${GOLD};text-decoration:none">${CONTACT_EMAIL}</a>
 </td></tr>
 </table></td></tr></table></body></html>`;
 
@@ -75,7 +76,10 @@ export async function POST(request: Request) {
     auth: { user, pass },
   });
 
-  const from = { name: "No Reply - ENSGroup", address: user };
+  const from = {
+    name: "No Reply - ENSGroup",
+    address: process.env.SMTP_FROM || user,
+  };
   const fullName = `${firstName} ${lastName}`;
   const safe = {
     name: escapeHtml(fullName),
@@ -87,7 +91,7 @@ export async function POST(request: Request) {
   try {
     await transporter.sendMail({
       from,
-      to: OWNER_EMAIL,
+      to: CONTACT_EMAIL,
       replyTo: { name: fullName, address: email },
       subject: `Nieuwe aanvraag: ${subject}`,
       text: `Naam: ${fullName}\nE-mail: ${email}\nOnderwerp: ${subject}\n\n${description}`,
