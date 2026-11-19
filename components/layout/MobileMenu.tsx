@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { navItems } from '@/constants/navigation'
 import { isActivePath } from '@/lib/navigation'
@@ -15,19 +14,15 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+  if (!open) return null
+
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          style={{ backgroundColor: '#111111' }}
-          className="fixed inset-0 z-50 md:hidden"
-          role="dialog"
-          aria-modal="true"
-        >
+    <div
+      style={{ backgroundColor: '#111111' }}
+      className="animate-in fade-in fixed inset-0 z-50 duration-200 md:hidden"
+      role="dialog"
+      aria-modal="true"
+    >
           {/* Full background overlay */}
           <div className="absolute inset-0" style={{ backgroundColor: '#111111' }} />
 
@@ -61,8 +56,6 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
               Offerte aanvragen
             </GoldButton>
           </nav>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+    </div>
   )
 }

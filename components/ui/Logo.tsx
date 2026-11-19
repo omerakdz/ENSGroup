@@ -15,6 +15,7 @@ export function Logo({ className, size = 44, showText = true }: { className?: st
         alt={`${company.name} logo`}
         width={581}
         height={388}
+        sizes="160px"
         className="object-contain"
         style={{ height: size, width: 'auto' }}
         priority

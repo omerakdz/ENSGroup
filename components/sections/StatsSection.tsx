@@ -1,5 +1,3 @@
-'use client'
-
 import { stats } from '@/constants/stats'
 import { Reveal, RevealItem } from '@/components/ui/Reveal'
 
