@@ -5,7 +5,7 @@ const description =
   'ENSGroup — Algemene bouw- en bezettingswerken in de regio Antwerpen. Vakmanschap, kwaliteit en betrouwbaarheid voor nieuwbouw, renovatie, gevel- en pleisterwerken.'
 
 export const defaultMetadata: Metadata = {
-  metadataBase: new URL('https://ensgroup.be'),
+  metadataBase: new URL('https://www.ensgroup.be'),
   title: {
     default: `${company.name} — ${company.tagline}`,
     template: `%s | ${company.name}`,
@@ -33,7 +33,7 @@ export const defaultMetadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'nl_BE',
-    url: 'https://ensgroup.be',
+    url: 'https://www.ensgroup.be',
     siteName: company.name,
     title: `${company.name} — ${company.tagline}`,
     description,
