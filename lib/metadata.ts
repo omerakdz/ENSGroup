@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { company } from '@/constants/company'
 
 const description =
-  'ENSGroup — Algemene bouw- en bezettingswerken in de regio Antwerpen. Vakmanschap, kwaliteit en betrouwbaarheid voor nieuwbouw, renovatie, gevel- en pleisterwerken.'
+  'ENSGroup — Algemene bouw- en bezettingswerken in Lier, Antwerpen, Mechelen en omgeving. Vakmanschap, kwaliteit en betrouwbaarheid voor nieuwbouw, renovatie, gevel- en pleisterwerken.'
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL('https://www.ensgroup.be'),
@@ -19,6 +19,9 @@ export const defaultMetadata: Metadata = {
     'renovatie',
     'gevelwerken',
     'aannemer Antwerpen',
+    'aannemer Lier',
+    'aannemer Mechelen',
+    'bouwbedrijf Lier',
   ],
   authors: [{ name: company.name }],
   alternates: { canonical: '/' },

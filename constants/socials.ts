@@ -14,7 +14,7 @@ export const socials: SocialLink[] = [
   },
   {
     label: "Facebook",
-    href: "https://facebook.com/insgroup",
+    href: "https://www.facebook.com/profile.php?id=61591004398978",
     platform: "facebook",
   },
 ];

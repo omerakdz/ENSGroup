@@ -6,7 +6,7 @@ import { CTASection } from '@/components/sections/CTASection'
 
 export const metadata: Metadata = pageMetadata(
   'Diensten',
-  'Ontdek het volledige aanbod van ENSGroup in regio Antwerpen: algemene bouwwerken, dakwerken, ruwbouw, gevel- en façadewerken, ramen en deuren, bezettingswerken, renovaties en binnenafwerking.',
+  'Ontdek het volledige aanbod van ENSGroup in Lier, Antwerpen, Mechelen en omgeving: algemene bouwwerken, dakwerken, ruwbouw, gevel- en façadewerken, ramen en deuren, bezettingswerken, renovaties en binnenafwerking.',
   '/diensten',
 )
 
