@@ -7,6 +7,7 @@ import { termsSections } from '@/constants/legal'
 export const metadata: Metadata = pageMetadata(
   'Algemene voorwaarden',
   'De algemene voorwaarden van ENSGroup voor offertes, overeenkomsten en facturen.',
+  '/algemene-voorwaarden',
 )
 
 export default function AlgemeneVoorwaardenPage() {

@@ -21,6 +21,7 @@ export const defaultMetadata: Metadata = {
     'aannemer Antwerpen',
   ],
   authors: [{ name: company.name }],
+  alternates: { canonical: '/' },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
@@ -53,6 +54,17 @@ export const defaultViewport: Viewport = {
   colorScheme: 'dark',
 }
 
-export function pageMetadata(title: string, desc?: string): Metadata {
-  return { title, description: desc ?? description }
+export function pageMetadata(title: string, desc: string | undefined, path: string): Metadata {
+  const pageDescription = desc ?? description
+  return {
+    title,
+    description: pageDescription,
+    alternates: { canonical: path },
+    openGraph: {
+      ...defaultMetadata.openGraph,
+      url: path,
+      title: `${title} | ${company.name}`,
+      description: pageDescription,
+    },
+  }
 }

@@ -6,6 +6,7 @@ import { ContactSection } from '@/components/sections/ContactSection'
 export const metadata: Metadata = pageMetadata(
   'Contact',
   'Neem contact op met ENSGroup voor een vrijblijvende offerte of advies over uw bouw- of afwerkingsproject.',
+  '/contact',
 )
 
 export default function ContactPage() {

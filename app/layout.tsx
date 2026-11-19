@@ -2,6 +2,7 @@ import type React from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { defaultMetadata, defaultViewport } from '@/lib/metadata'
+import { localBusinessJsonLd } from '@/lib/structured-data'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import './globals.css'
@@ -30,6 +31,10 @@ export default function RootLayout({
     <html lang="nl" className={`${inter.variable} ${playfair.variable} bg-background`}>
       <body className="min-h-screen bg-background text-foreground">
         <Navbar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         <main>{children}</main>
         <Footer />
         {process.env.NODE_ENV === 'production' && <Analytics />}

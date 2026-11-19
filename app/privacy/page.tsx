@@ -7,6 +7,7 @@ import { privacySections } from '@/constants/legal'
 export const metadata: Metadata = pageMetadata(
   'Privacybeleid',
   'Lees hoe ENSGroup omgaat met uw persoonsgegevens en privacy.',
+  '/privacy',
 )
 
 export default function PrivacyPage() {

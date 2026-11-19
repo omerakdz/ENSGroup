@@ -39,6 +39,7 @@ export function Hero() {
           className="mt-5 max-w-3xl text-balance font-serif text-5xl leading-[1.05] text-foreground sm:text-6xl lg:text-7xl"
         >
           {company.name}
+          <span className="sr-only"> — {company.tagline} in regio Antwerpen</span>
         </motion.h1>
         <motion.p
           variants={fadeIn}
