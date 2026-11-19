@@ -4,7 +4,9 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
+    qualities: [70, 75],
+    minimumCacheTTL: 31536000,
   },
   async headers() {
     return [

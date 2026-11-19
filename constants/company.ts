@@ -7,7 +7,7 @@ export const company = {
   phoneHref: "tel:+32471677048",
   whatsappHref: "https://wa.me/32471677048",
   vat: "BE1038727963",
-  region: "Antwerpen, België",
+  region: "Lier, Antwerpen en omgeving",
   serviceAreas: ["Antwerpen", "Lier", "Mechelen", "Kontich", "Mortsel", "Duffel", "Boechout", "Berlaar"],
   baseCity: "Lier",
   logo: "/images/ens-logo-transparant.png",
